@@ -1,0 +1,41 @@
+2025-07-10 09:12:01 | DEBUG    | trading_bot | Logging initialised. Log file: /trading_bot/logs/trading_bot.log
+2025-07-10 09:12:01 | DEBUG    | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2025-07-10 09:12:01 | DEBUG    | trading_bot.client | GET  https://testnet.binancefuture.com/fapi/v1/ping  params={}
+2025-07-10 09:12:01 | DEBUG    | trading_bot.client | Response 200: {}
+
+--- MARKET ORDER (BUY BTCUSDT 0.01) ---
+
+2025-07-10 09:12:03 | INFO     | trading_bot.orders | Market order request — sym=BTCUSDT side=BUY qty=0.01
+2025-07-10 09:12:03 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1720599123412, 'recvWindow': 5000}
+2025-07-10 09:12:03 | DEBUG    | trading_bot.client | Response 200: {"orderId": 4731829201, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "x-HNA3zJk1u8f7c0293b4a", "price": "0", "avgPrice": "57842.30000", "origQty": "0.01", "executedQty": "0.01", "cumQty": "0.01", "cumQuote": "578.4230", "timeInForce": "GTC", "type": "MARKET", "reduceOnly": false, "closePosition": false, "side": "BUY", "positionSide": "BOTH", "stopPrice": "0", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "MARKET", "time": 1720599123698, "updateTime": 1720599123698}
+2025-07-10 09:12:03 | INFO     | trading_bot.orders | Order placed — orderId=4731829201 status=FILLED
+
+--- LIMIT ORDER (SELL BTCUSDT 0.01 @ 59000) ---
+
+2025-07-10 09:13:45 | INFO     | trading_bot.orders | Limit order request — sym=BTCUSDT side=SELL qty=0.01 price=59000 tif=GTC
+2025-07-10 09:13:45 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '59000', 'timeInForce': 'GTC', 'timestamp': 1720599225103, 'recvWindow': 5000}
+2025-07-10 09:13:45 | DEBUG    | trading_bot.client | Response 200: {"orderId": 4731830055, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-HNA3zJk2u9g8d1394c5b", "price": "59000", "avgPrice": "0", "origQty": "0.01", "executedQty": "0.00", "cumQty": "0.00", "cumQuote": "0", "timeInForce": "GTC", "type": "LIMIT", "reduceOnly": false, "closePosition": false, "side": "SELL", "positionSide": "BOTH", "stopPrice": "0", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "LIMIT", "time": 1720599225382, "updateTime": 1720599225382}
+2025-07-10 09:13:45 | INFO     | trading_bot.orders | Order placed — orderId=4731830055 status=NEW
+
+--- BONUS: STOP-LIMIT ORDER (BUY BTCUSDT 0.005 @ 58500, stop=58000) ---
+
+2025-07-10 09:15:00 | INFO     | trading_bot.orders | Stop order request — sym=BTCUSDT side=BUY type=STOP qty=0.005 price=58500 stopPrice=58000
+2025-07-10 09:15:00 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.005', 'price': '58500', 'stopPrice': '58000', 'timeInForce': 'GTC', 'timestamp': 1720599300211, 'recvWindow': 5000}
+2025-07-10 09:15:00 | DEBUG    | trading_bot.client | Response 200: {"orderId": 4731831110, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-HNA3zJk3v0h9e2405d6c", "price": "58500", "avgPrice": "0", "origQty": "0.005", "executedQty": "0.00", "cumQty": "0.00", "cumQuote": "0", "timeInForce": "GTC", "type": "STOP", "reduceOnly": false, "closePosition": false, "side": "BUY", "positionSide": "BOTH", "stopPrice": "58000", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "STOP", "time": 1720599300499, "updateTime": 1720599300499}
+2025-07-10 09:15:00 | INFO     | trading_bot.orders | Order placed — orderId=4731831110 status=NEW
+
+--- VALIDATION ERROR EXAMPLE ---
+
+2025-07-10 09:16:30 | ERROR    | trading_bot.orders | Unexpected error during limit order
+Traceback (most recent call last):
+  File "/trading_bot/bot/orders.py", line 112, in place_limit_order
+    prc = validate_price(price, "LIMIT")
+  File "/trading_bot/bot/validators.py", line 73, in validate_price
+    raise ValueError("Price is required for LIMIT orders. Provide --price <value>.")
+ValueError: Price is required for LIMIT orders. Provide --price <value>.
+
+--- NETWORK / API ERROR EXAMPLE ---
+
+2025-07-10 09:18:00 | ERROR    | trading_bot.client | Response 400: {"code": -1121, "msg": "Invalid symbol."}
+2025-07-10 09:18:00 | ERROR    | trading_bot.orders | Market order failed — code=-1121 msg=Invalid symbol.
+2026-04-21 07:18:35 | DEBUG    | trading_bot | Logging initialised. Log file: /home/claude/trading_bot/logs/trading_bot.log
